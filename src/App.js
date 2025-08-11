@@ -1,24 +1,28 @@
 import React, { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import CssBaseline from "@mui/material/CssBaseline";
-import Divider from "@mui/material/Divider";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import MenuIcon from "@mui/icons-material/Menu";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
-import WaterDropIcon from "@mui/icons-material/WaterDrop";
-import AnimationIcon from "@mui/icons-material/Animation";
-import SensorDoorIcon from "@mui/icons-material/SensorDoor";
-import DeviceThermostatIcon from "@mui/icons-material/DeviceThermostat";
-import { CastConnectedRounded } from "@mui/icons-material";
+import {
+  AppBar,
+  Box,
+  CssBaseline,
+  Divider,
+  Drawer,
+  IconButton,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  Toolbar,
+  Typography,
+  Button,
+} from "@mui/material";
+import {
+  Menu as MenuIcon,
+  WaterDrop as WaterDropIcon,
+  Animation as AnimationIcon,
+  SensorDoor as SensorDoorIcon,
+  DeviceThermostat as DeviceThermostatIcon,
+  CastConnectedRounded,
+} from "@mui/icons-material";
 
 import ReactFlow, {
   MiniMap,
@@ -84,8 +88,9 @@ const ItemTypes = {
 const DraggableListItem = ({ icon, type, isImageUploaded }) => {
   const dragRef = useRef(null);
   const [preview, setPreview] = useState(null);
-
-  const [{ isDragging }, drag, previewRef] = useDrag(
+  // State to hold the uploaded file name as a string
+  const [uploadedFileName, setUploadedFileName] = useState("");
+  const [, drag, previewRef] = useDrag(
     () => ({
       type: ItemTypes.DEVICE,
       item: { type, icon }, // Include the type here
@@ -137,7 +142,9 @@ const Popup = ({ content, onClose }) => {
   return (
     <div style={popupStyles.overlay}>
       <div style={popupStyles.popup}>
-        <button onClick={onClose} style={popupStyles.closeButton}>X</button>
+        <button onClick={onClose} style={popupStyles.closeButton}>
+          X
+        </button>
         <p>Enter the serial Number for {content}:</p>
         <TextField
           fullWidth
@@ -146,7 +153,7 @@ const Popup = ({ content, onClose }) => {
           autoComplete="off"
           placeholder="serial no."
           variant="outlined"
-          style={{ marginBottom: '40px' }}
+          style={{ marginBottom: "40px" }}
         />
         <Button
           variant="contained"
@@ -164,7 +171,6 @@ const Popup = ({ content, onClose }) => {
         >
           Delete
         </Button>
-
       </div>
     </div>
   );
@@ -172,47 +178,47 @@ const Popup = ({ content, onClose }) => {
 
 const popupStyles = {
   overlay: {
-    position: 'fixed',
+    position: "fixed",
     top: 0,
     left: 0,
-    width: '100%',
-    height: '100%',
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: '1000'
+    width: "100%",
+    height: "100%",
+    backgroundColor: "rgba(0,0,0,0.5)",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    zIndex: "1000",
   },
   popup: {
-    background: 'white',
-    padding: '20px',
-    borderRadius: '5px',
-    boxShadow: '0 5px 15px rgba(0,0,0,0.3)',
-    position: 'relative',
-    width: "500px"
+    background: "white",
+    padding: "20px",
+    borderRadius: "5px",
+    boxShadow: "0 5px 15px rgba(0,0,0,0.3)",
+    position: "relative",
+    width: "500px",
   },
   closeButton: {
-    position: 'absolute',
-    top: '8px',
-    right: '10px',
-    background: 'red',
-    color: 'white',
-    border: 'none',
-    borderRadius: '50%',
-    width: '30px',
-    height: '30px',
-    cursor: 'pointer',
+    position: "absolute",
+    top: "8px",
+    right: "10px",
+    background: "red",
+    color: "white",
+    border: "none",
+    borderRadius: "50%",
+    width: "30px",
+    height: "30px",
+    cursor: "pointer",
   },
   submitButton: {
-    position: 'absolute',
-    bottom: '8px',
-    right: '110px'
+    position: "absolute",
+    bottom: "8px",
+    right: "110px",
   },
   deleteButton: {
-    position: 'absolute',
-    bottom: '8px',
-    right: '10px'
-  }
+    position: "absolute",
+    bottom: "8px",
+    right: "10px",
+  },
 };
 
 function ResponsiveDrawer(props) {
@@ -224,7 +230,7 @@ function ResponsiveDrawer(props) {
   );
   const [isImageUploaded, setIsImageUploaded] = useState(false);
   const [isPopupVisible, setIsPopupVisible] = useState(false);
-  const [popupContent, setPopupContent] = useState('');
+  const [popupContent, setPopupContent] = useState("");
   const reactFlowInstance = useReactFlow();
 
   const reactFlowWrapper = useRef(null);
@@ -235,7 +241,7 @@ function ResponsiveDrawer(props) {
     T: 1,
     D: 1,
     M: 1,
-    W: 1
+    W: 1,
   });
 
   useEffect(() => {
@@ -257,7 +263,6 @@ function ResponsiveDrawer(props) {
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
-
 
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
@@ -341,7 +346,7 @@ function ResponsiveDrawer(props) {
           width: 60,
           height: 60,
           type: getNodeName(item.type), // Use the naming convention here
-          onClick: () => handleNodeClick(getCurrentClickingNode(item.type)) // Add click handler
+          onClick: () => handleNodeClick(getCurrentClickingNode(item.type)), // Add click handler
         },
         position: {
           x: reactFlowBounds.x,
@@ -381,8 +386,8 @@ function ResponsiveDrawer(props) {
       }
       return newCounters;
     });
-    return currentName
-  }
+    return currentName;
+  };
 
   const handleNodeClick = (content) => {
     setPopupContent(content);
@@ -405,18 +410,18 @@ function ResponsiveDrawer(props) {
         const newNodes = nodes.map((n) =>
           n.id === node.id
             ? {
-              ...n,
-              position: {
-                x: Math.min(
-                  Math.max(node.position.x, position.x),
-                  position.x + width - node.data.width
-                ),
-                y: Math.min(
-                  Math.max(node.position.y, position.y),
-                  position.y + height - node.data.height
-                ),
-              },
-            }
+                ...n,
+                position: {
+                  x: Math.min(
+                    Math.max(node.position.x, position.x),
+                    position.x + width - node.data.width
+                  ),
+                  y: Math.min(
+                    Math.max(node.position.y, position.y),
+                    position.y + height - node.data.height
+                  ),
+                },
+              }
             : n
         );
         setNodes(newNodes);
@@ -586,9 +591,9 @@ function ResponsiveDrawer(props) {
             ref={
               isImageUploaded
                 ? (el) => {
-                  reactFlowWrapper.current = el;
-                  drop(el);
-                }
+                    reactFlowWrapper.current = el;
+                    drop(el);
+                  }
                 : reactFlowWrapper
             }
             style={{
@@ -611,7 +616,12 @@ function ResponsiveDrawer(props) {
           </div>
         </ReactFlowProvider>
       </Box>
-      {isPopupVisible && <Popup content={popupContent} onClose={() => setIsPopupVisible(false)} />}
+      {isPopupVisible && (
+        <Popup
+          content={popupContent}
+          onClose={() => setIsPopupVisible(false)}
+        />
+      )}
     </Box>
   );
 }
